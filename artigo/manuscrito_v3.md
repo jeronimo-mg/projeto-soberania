@@ -110,7 +110,15 @@ Esta sincronização temporal, aliada à natureza de difusão (*broadcast*) do m
 ### 4.4 Validação Lógica do Escalonamento TDMA
 Para comprovar a eficácia do algoritmo de ordenamento, foi desenvolvido um script de monitoramento de canal em tempo real. O teste submeteu a lógica do laço a múltiplos ciclos de transmissão, verificando a ocorrência de sobreposições (*collisions*).
 
-Os resultados confirmaram 0% de colisão entre as unidades, validando que o uso de "Margens de Guarda" (períodos de silêncio rádio entre slots) é suficiente para absorver os atrasos de processamento e os tempos de *turnaround* físico exigidos pelos STANAGs 5066 e 4539. Esta verificação empírica assegura que o NTSM V3 é capaz de manter a integridade da malha mesmo sob condições de altíssima densidade de tráfego, onde protocolos convencionais falhariam por saturação do meio.
+Inicialmente, os testes revelaram "concorrências de borda", onde micro-atrasos de processamento faziam com que um navio iniciasse sua transmissão antes que o anterior liberasse completamente o canal. Estas colisões iniciais demonstraram a impossibilidade de utilizar 100% da janela temporal do *slot*.
+
+A solução foi a implementação de uma "Margem de Guarda" rígida, reduzindo o tempo de ocupação útil para 70% do *slot*. A Figura 2 ilustra o monitoramento do canal vitorioso, onde a exclusividade de acesso é garantida.
+
+Figura 2 – Monitoramento do Canal TDMA: Prova de Exclusividade e Margens de Guarda
+[INSERIR PRINT DO SCRIPT DE TESTE AQUI]
+Fonte: Elaborada pelo autor (2026).
+
+Os resultados finais confirmaram 0% de colisão entre as unidades, validando que o uso de "Margens de Guarda" (períodos de silêncio rádio entre slots) é suficiente para absorver os atrasos de processamento e os tempos de *turnaround* físico exigidos pelos STANAGs 5066 e 4539. Esta verificação empírica assegura que o NTSM V3 é capaz de manter a integridade da malha mesmo sob condições de altíssima densidade de tráfego.
 
 ## 5. CONCLUSÕES
 O delineamento e a transição para a versão V3 do *Naval Tactical Secure Mesh* revelam que a integração da criptografia pós-quântica (ML-KEM) nos defasados arranjos militares terrestres e navais exige muito além de solidez matemática; requer um acoplamento visceral à física de radiofrequência (PHY/MAC). O arranjo híbrido, respaldado por enclaves computacionais TPM 2.0 embarcados e o ordenamento TDMA, consagra a robustez do NTSM como a resposta final do Comando da Marinha ao desafio do amanhã. O sistema alavanca a proteção soberana do C2 no território da Amazônia Azul de maneira pragmática, eficiente e rigorosamente inexpugnável frente às superpotências computacionais vigentes ou vindouras.
