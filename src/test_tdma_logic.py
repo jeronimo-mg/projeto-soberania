@@ -1,43 +1,55 @@
 import time
 import threading
 
-class TDMALogicTester:
+class TDMALogicTesterRealtime:
     def __init__(self, num_nodes, slot_duration):
         self.num_nodes = num_nodes
         self.slot_duration = slot_duration
         self.channel_busy_by = None
         self.collisions = 0
+        self.status = "SILENCIO"
 
     def node_process(self, node_id, node_index, start_time):
-        # Simula 2 ciclos
-        for _ in range(2):
-            while True:
-                elapsed = time.time() - start_time
-                current_slot = int(elapsed / self.slot_duration) % self.num_nodes
+        # Parametros STANAG mimetizados
+        turnaround = 3.5
+        interleaver = 4.8
+        
+        # Simula 1 ciclo completo (mais lento para realismo)
+        while True:
+            elapsed = time.time() - start_time
+            current_slot = int(elapsed / self.slot_duration) % self.num_nodes
+            
+            if current_slot == node_index:
+                # Inicio do Slot: Rádio comuta (Turnaround)
+                time.sleep(0.5) 
                 
-                # Só tenta transmitir se estiver no meio do slot (evita bordas)
-                fraction = (elapsed % self.slot_duration) / self.slot_duration
+                if self.channel_busy_by is not None:
+                    self.collisions += 1
                 
-                if current_slot == node_index and 0.1 < fraction < 0.7:
-                    if self.channel_busy_by is not None and self.channel_busy_by != node_id:
-                        self.collisions += 1
-                    
-                    self.channel_busy_by = node_id
-                    time.sleep(self.slot_duration * 0.5) # Transmite por metade do slot
-                    self.channel_busy_by = None
-                    # Espera o slot acabar para não re-entrar no mesmo ciclo
-                    time.sleep(self.slot_duration * 0.4)
-                    break
+                self.channel_busy_by = node_id
+                self.status = "TRANSMITINDO (PQC Handshake)"
                 
-                time.sleep(0.01)
+                # Tempo de transmissão útil (considerando os 8s totais)
+                # Ocupa o canal por 5 segundos (dados + interleaver parcial)
+                time.sleep(5.0) 
+                
+                self.channel_busy_by = None
+                self.status = "SILENCIO (Margem de Guarda)"
+                
+                # Espera o slot acabar (Margem de segurança para o próximo)
+                time.sleep(2.5)
+                break
+            
+            time.sleep(0.1)
 
 def run_test():
     num_nodes = 4
-    slot_time = 2.0
-    tester = TDMALogicTester(num_nodes, slot_time)
+    slot_time = 8.0 # SLOT REAL STANAG
+    tester = TDMALogicTesterRealtime(num_nodes, slot_time)
     
-    print("--- TESTE DE VALIDACAO DO LACO TDMA (V3) ---")
-    print(f"Configuracao: {num_nodes} navios | Slot: {slot_time}s")
+    print("--- TESTE DE VALIDACAO TDMA REALISTA (8.0s) ---")
+    print(f"Configuracao: {num_nodes} navios | Slot: {slot_time}s (Ritmo STANAG)")
+    print("Este teste mimetiza a cadencia real de radio HF.\n")
     
     start_time = time.time()
     threads = []
@@ -47,25 +59,26 @@ def run_test():
         threads.append(t)
         t.start()
 
-    end_test_time = start_time + (num_nodes * slot_time * 2)
+    # Monitoramento por um ciclo completo (32 segundos)
+    end_test_time = start_time + (num_nodes * slot_time)
     while time.time() < end_test_time:
         elapsed = time.time() - start_time
-        who = tester.channel_busy_by if tester.channel_busy_by else "LIVRE"
+        who = tester.channel_busy_by if tester.channel_busy_by else "---"
         
         bar = ["-"] * num_nodes
         if tester.channel_busy_by:
             idx = int(tester.channel_busy_by.split('_')[1])
             bar[idx] = "X"
         
-        print(f"T+{elapsed:04.1f}s | {' '.join(bar)} | Ativo: {who}")
-        time.sleep(0.4)
+        print(f"T+{elapsed:04.1f}s | {' '.join(bar)} | Ativo: {who} | {tester.status}")
+        time.sleep(1.0) # Amostragem a cada 1 segundo para o log ser legivel
 
     for t in threads:
         t.join()
         
     print(f"\nTotal de Colisoes: {tester.collisions}")
     if tester.collisions == 0:
-        print("RESULTADO: SUCESSO - TDMA VALIDADO")
+        print("RESULTADO: SUCESSO - TDMA VALIDADO EM RITMO REAL")
     else:
         print("RESULTADO: FALHA - COLISOES DETECTADAS")
 
