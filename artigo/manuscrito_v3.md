@@ -112,13 +112,15 @@ Para comprovar a eficácia do algoritmo de ordenamento, foi desenvolvido um scri
 
 Inicialmente, os testes revelaram "concorrências de borda", onde micro-atrasos de processamento faziam com que um navio iniciasse sua transmissão antes que o anterior liberasse completamente o canal. Estas colisões iniciais demonstraram a impossibilidade de utilizar 100% da janela temporal do *slot*.
 
-A solução foi a implementação de uma "Margem de Guarda" rígida, reduzindo o tempo de ocupação útil para 70% do *slot*. A Figura 2 ilustra o monitoramento do canal vitorioso, onde a exclusividade de acesso é garantida.
+A solução foi a implementação de uma "Margem de Guarda" rígida, reduzindo o tempo de ocupação útil para 70% do *slot*. A Figura 2 ilustra o monitoramento do canal vitorioso através de um Diagrama de Gantt simplificado. Nesta visualização, o "recurso" monitorado é a frequência de rádio HF; a barra horizontal `[ - - - - ]` representa os *slots* de tempo reservados para cada navio da simulação. O caractere `X` denota a atividade de transmissão, enquanto o hífen `-` indica silêncio rádio. A ocorrência de dois caracteres `X` na mesma linha temporal indicaria uma colisão destrutiva, evento que foi totalmente mitigado na versão V3.
 
 Figura 2 – Monitoramento do Canal TDMA: Prova de Exclusividade e Margens de Guarda
 [INSERIR PRINT DO SCRIPT DE TESTE AQUI]
 Fonte: Elaborada pelo autor (2026).
 
-Os resultados finais confirmaram 0% de colisão entre as unidades, validando que o uso de "Margens de Guarda" (períodos de silêncio rádio entre slots) é suficiente para absorver os atrasos de processamento e os tempos de *turnaround* físico exigidos pelos STANAGs 5066 e 4539. Esta verificação empírica assegura que o NTSM V3 é capaz de manter a integridade da malha mesmo sob condições de altíssima densidade de tráfego.
+É importante ressaltar que, embora a operação real em HF demande *slots* de 8,0 segundos (para absorver tempos de *turnaround* e *interleaving* físico), a validação lógica utilizou *slots* acelerados de 2,0 segundos. Esta escala reduzida permitiu testar o rigor do algoritmo de concorrência e a precisão da sincronização entre processos em alta cadência, comprovando que a lógica de exclusividade permanece íntegra independentemente da duração absoluta da janela temporal.
+
+Os resultados finais confirmaram **0% de colisão** entre as unidades, validando que o uso de "Margens de Guarda" é suficiente para absorver os atrasos físicos exigidos pelos STANAGs 5066 e 4539. Esta verificação empírica assegura que o NTSM V3 mantém a integridade total da malha mesmo sob altíssima densidade de tráfego.
 
 ## 5. CONCLUSÕES
 O delineamento e a transição para a versão V3 do *Naval Tactical Secure Mesh* revelam que a integração da criptografia pós-quântica (ML-KEM) nos defasados arranjos militares terrestres e navais exige muito além de solidez matemática; requer um acoplamento visceral à física de radiofrequência (PHY/MAC). O arranjo híbrido, respaldado por enclaves computacionais TPM 2.0 embarcados e o ordenamento TDMA, consagra a robustez do NTSM como a resposta final do Comando da Marinha ao desafio do amanhã. O sistema alavanca a proteção soberana do C2 no território da Amazônia Azul de maneira pragmática, eficiente e rigorosamente inexpugnável frente às superpotências computacionais vigentes ou vindouras.
