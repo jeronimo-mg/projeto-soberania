@@ -36,7 +36,7 @@ O objetivo geral da pesquisa é desenvolver e validar um protocolo de comunicaç
 4.  **Validar a topologia Full Mesh** medindo a escalabilidade e o tempo de convergência determinística da frota em simulações realistas.
 
 ## 3. METODOLOGIA
-A metodologia perpassou o desenvolvimento iterativo de um protótipo em linguagem Python (versão 3.12), utilizando as primitivas criptográficas da biblioteca *cryptography* v42.0. A pesquisa adotou os rigores normativos do *National Institute of Standards and Technology* (NIST) e da OTAN para simular a física dos rádios navais. O modelo matemático do canal físico HF incorporou a atenuação ionosférica e o ruído de fundo (AWGN) com uma taxa de erro de pacote (PER) simulada de 5%. Para obtenção dos dados de convergência da rede, foram executados 100 ciclos independentes de simulação.
+A metodologia perpassou o desenvolvimento iterativo de um protótipo em linguagem Python (versão 3.12), utilizando as primitivas criptográficas da biblioteca *cryptography* v42.0. O código-fonte integral do protocolo NTSM, bem como os *logs* comprobatórios e as métricas brutas das simulações computacionais, encontram-se versionados e integralmente disponíveis no repositório do projeto (GOMES, 2026). A pesquisa adotou os rigores normativos do *National Institute of Standards and Technology* (NIST) e da OTAN para simular a física dos rádios navais. O modelo matemático do canal físico HF incorporou a atenuação ionosférica e o ruído de fundo (AWGN) com uma taxa de erro de pacote (PER) simulada de 5%. Para obtenção dos dados de convergência da rede, foram executados 100 ciclos independentes de simulação.
 
 ### 3.1 Fundamentação Teórica e a Ameaça Quântica
 A invulnerabilidade contemporânea, calcada na complexidade de fatoração e logaritmos discretos (X25519), ruirá perante o Algoritmo de Shor rodando em computadores quânticos maduros. O NTSM imuniza a frota empregando a padronização FIPS 203 do NIST: o algoritmo de Redes de Reticulados ML-KEM-768 (Kyber), além das assinaturas eletrônicas ML-DSA-65 (FIPS 204) (NIST, 2024). A arquitetura híbrida evita falhas sistêmicas na hipótese de senhas matemáticas recém-descobertas na PQC.
@@ -132,6 +132,8 @@ BERNSTEIN, D. J. Introduction to post-quantum cryptography. **Post-quantum crypt
 BRASIL. Marinha do Brasil. **Portaria EMA/MB nº 79, de 5 de maio de 2025**. Aprova as Diretrizes Estratégicas para o Sistema de Ciência, Tecnologia e Inovação da Marinha. Brasília: Estado-Maior da Armada, 2025. Disponível em: https://www.marinha.mil.br/dgdntm/sites/www.marinha.mil.br.dgdntm/files/arquivos/Port-79-2025-EMA-Aprova-Diretrizes-Estrategica-SCTMB.pdf. Acesso em: 21 mai. 2026.
 
 BRASIL. Marinha do Brasil. **Plano Estratégico da Marinha 2040 (PEM 2040)**. Brasília: Marinha do Brasil, 2020.
+
+GOMES, J. M. **Projeto Soberania: Naval Tactical Secure Mesh (NTSM)**. Repositório de código-fonte. GitHub, 2026. Disponível em: https://github.com/jeronimo-mg/projeto-soberania. Acesso em: 08 jun. 2026.
 
 KREUTZ, D. et al. Software-Defined Networking: A Comprehensive Survey. **Proceedings of the IEEE**, v. 103, n. 1, p. 14-76, 2015.
 
