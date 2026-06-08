@@ -32,16 +32,16 @@ class TacticalDashboardV3_BW:
         return layout
 
     def get_header(self):
-        # Removidas as cores, usando apenas negrito e inversão (fundo claro, texto escuro)
+        # Apenas negrito e inversão (fundo claro, texto escuro)
         title = Text(f"SISTEMA NTSM V3 - DASHBOARD TATICO | NODO LOCAL: {self.node_id}", style="bold reverse", justify="center")
         return Panel(title)
 
     def get_peers_table(self):
         table = Table(title="Rede Mesh Naval (Topologia Full Mesh)")
-        # Estilos monocromáticos
+        # Tudo branco (sem estilo dim)
         table.add_column("Unidade", style="bold")
         table.add_column("Status", style="bold")
-        table.add_column("Segurança", style="dim")
+        table.add_column("Segurança", style="bold")
         
         for peer in self.peers:
             table.add_row(peer[0], "CONECTADO", "ML-KEM/ML-DSA")
@@ -49,8 +49,9 @@ class TacticalDashboardV3_BW:
 
     def get_comms_log(self):
         table = Table(title="Registro de Dados Taticos Pos-Quanticos", expand=True)
+        # Tudo branco
         table.add_column("Origem", style="bold", width=15)
-        table.add_column("Cifra AES-256 (GCM)", style="dim", ratio=1)
+        table.add_column("Cifra AES-256 (GCM)", style="bold", ratio=1)
         table.add_column("Inteligencia Decifrada", style="bold", ratio=1)
         
         for msg in self.messages[-10:]:
