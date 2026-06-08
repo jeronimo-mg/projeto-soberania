@@ -1,0 +1,6 @@
+=== EVIDENCIA DE SIMULACAO (NTSM V3) ===
+Epocas: 100
+PER (Packet Error Rate): 5.0%
+Tempo Medio de Convergencia: 96.3s
+Tempo Maximo: 180.0s
+Conclusao: A rede apresenta altissima resiliencia. Mesmo com 5% de perda de pacotes, a redundancia do TDMA garante reconexao deterministica no ciclo seguinte.
