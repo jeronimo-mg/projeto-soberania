@@ -10,9 +10,7 @@ class TDMALogicTesterRealtime:
         self.status = "SILENCIO"
 
     def node_process(self, node_id, node_index, start_time):
-        # Parametros STANAG mimetizados
-        turnaround = 3.5
-        interleaver = 4.8
+        # Parametros STANAG mimetizados (Total 9.0s)
         
         # Simula 1 ciclo completo (mais lento para realismo)
         while True:
@@ -20,8 +18,8 @@ class TDMALogicTesterRealtime:
             current_slot = int(elapsed / self.slot_duration) % self.num_nodes
             
             if current_slot == node_index:
-                # Inicio do Slot: Rádio comuta (Turnaround)
-                time.sleep(0.5) 
+                # Inicio do Slot: Rádio comuta (Turnaround e preparação)
+                time.sleep(1.0) 
                 
                 if self.channel_busy_by is not None:
                     self.collisions += 1
@@ -29,14 +27,15 @@ class TDMALogicTesterRealtime:
                 self.channel_busy_by = node_id
                 self.status = "TRANSMITINDO (PQC Handshake)"
                 
-                # Tempo de transmissão útil (considerando os 8s totais)
-                # Ocupa o canal por 5 segundos (dados + interleaver parcial)
-                time.sleep(5.0) 
+                # Tempo de transmissão útil (Interleaver 4.8s + Payload 0.5s = ~5.3s)
+                # Usaremos 5.5s para arredondamento visual
+                time.sleep(5.5) 
                 
                 self.channel_busy_by = None
                 self.status = "SILENCIO (Margem de Guarda)"
                 
-                # Espera o slot acabar (Margem de segurança para o próximo)
+                # Espera o slot acabar (Margem de segurança para o próximo, Turnaround remanescente)
+                # 1.0 + 5.5 + 2.5 = 9.0s
                 time.sleep(2.5)
                 break
             
@@ -44,10 +43,10 @@ class TDMALogicTesterRealtime:
 
 def run_test():
     num_nodes = 4
-    slot_time = 8.0 # SLOT REAL STANAG
+    slot_time = 9.0 # SLOT REAL STANAG
     tester = TDMALogicTesterRealtime(num_nodes, slot_time)
     
-    print("--- TESTE DE VALIDACAO TDMA REALISTA (8.0s) ---")
+    print("--- TESTE DE VALIDACAO TDMA REALISTA (9.0s) ---")
     print(f"Configuracao: {num_nodes} navios | Slot: {slot_time}s (Ritmo STANAG)")
     print("Este teste mimetiza a cadencia real de radio HF.\n")
     
@@ -59,7 +58,7 @@ def run_test():
         threads.append(t)
         t.start()
 
-    # Monitoramento por um ciclo completo (32 segundos)
+    # Monitoramento por um ciclo completo (36 segundos para 4 navios x 9s)
     end_test_time = start_time + (num_nodes * slot_time)
     while time.time() < end_test_time:
         elapsed = time.time() - start_time
