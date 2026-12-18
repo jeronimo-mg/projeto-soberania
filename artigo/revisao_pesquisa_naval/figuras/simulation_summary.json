@@ -1,0 +1,267 @@
+{
+  "mc_n10_per5": {
+    "num_nodes": 10,
+    "total_links": 45,
+    "per_rate": 0.05,
+    "epochs": 100,
+    "cycle_time": 90.0,
+    "mean_time": 101.7,
+    "std_time": 30.4197902090668,
+    "median_time": 90.0,
+    "q1_time": 90.0,
+    "q3_time": 90.0,
+    "min_time": 90.0,
+    "max_time": 180.0,
+    "mean_cycles": 1.13,
+    "std_cycles": 0.3379976689896311,
+    "cycle_counts": {
+      "1": 87,
+      "2": 13
+    }
+  },
+  "per_sensitivity": [
+    {
+      "num_nodes": 10,
+      "total_links": 45,
+      "per_rate": 0.0,
+      "epochs": 100,
+      "cycle_time": 90.0,
+      "mean_time": 90.0,
+      "std_time": 0.0,
+      "median_time": 90.0,
+      "q1_time": 90.0,
+      "q3_time": 90.0,
+      "min_time": 90.0,
+      "max_time": 90.0,
+      "mean_cycles": 1.0,
+      "std_cycles": 0.0,
+      "cycle_counts": {
+        "1": 100
+      }
+    },
+    {
+      "num_nodes": 10,
+      "total_links": 45,
+      "per_rate": 0.01,
+      "epochs": 100,
+      "cycle_time": 90.0,
+      "mean_time": 90.9,
+      "std_time": 9.000000000000002,
+      "median_time": 90.0,
+      "q1_time": 90.0,
+      "q3_time": 90.0,
+      "min_time": 90.0,
+      "max_time": 180.0,
+      "mean_cycles": 1.01,
+      "std_cycles": 0.09999999999999999,
+      "cycle_counts": {
+        "1": 99,
+        "2": 1
+      }
+    },
+    {
+      "num_nodes": 10,
+      "total_links": 45,
+      "per_rate": 0.05,
+      "epochs": 100,
+      "cycle_time": 90.0,
+      "mean_time": 101.7,
+      "std_time": 30.4197902090668,
+      "median_time": 90.0,
+      "q1_time": 90.0,
+      "q3_time": 90.0,
+      "min_time": 90.0,
+      "max_time": 180.0,
+      "mean_cycles": 1.13,
+      "std_cycles": 0.3379976689896311,
+      "cycle_counts": {
+        "1": 87,
+        "2": 13
+      }
+    },
+    {
+      "num_nodes": 10,
+      "total_links": 45,
+      "per_rate": 0.1,
+      "epochs": 100,
+      "cycle_time": 90.0,
+      "mean_time": 120.6,
+      "std_time": 42.8485705712571,
+      "median_time": 90.0,
+      "q1_time": 90.0,
+      "q3_time": 180.0,
+      "min_time": 90.0,
+      "max_time": 180.0,
+      "mean_cycles": 1.34,
+      "std_cycles": 0.4760952285695234,
+      "cycle_counts": {
+        "1": 66,
+        "2": 34
+      }
+    },
+    {
+      "num_nodes": 10,
+      "total_links": 45,
+      "per_rate": 0.15,
+      "epochs": 100,
+      "cycle_time": 90.0,
+      "mean_time": 153.0,
+      "std_time": 48.71064845315932,
+      "median_time": 180.0,
+      "q1_time": 90.0,
+      "q3_time": 180.0,
+      "min_time": 90.0,
+      "max_time": 360.0,
+      "mean_cycles": 1.7,
+      "std_cycles": 0.5412294272573257,
+      "cycle_counts": {
+        "1": 33,
+        "2": 65,
+        "3": 1,
+        "4": 1
+      }
+    }
+  ],
+  "scalability_per5": [
+    {
+      "num_nodes": 4,
+      "total_links": 6,
+      "per_rate": 0.05,
+      "epochs": 100,
+      "cycle_time": 36.0,
+      "mean_time": 36.36,
+      "std_time": 3.6,
+      "median_time": 36.0,
+      "q1_time": 36.0,
+      "q3_time": 36.0,
+      "min_time": 36.0,
+      "max_time": 72.0,
+      "mean_cycles": 1.01,
+      "std_cycles": 0.09999999999999999,
+      "cycle_counts": {
+        "1": 99,
+        "2": 1
+      }
+    },
+    {
+      "num_nodes": 6,
+      "total_links": 15,
+      "per_rate": 0.05,
+      "epochs": 100,
+      "cycle_time": 54.0,
+      "mean_time": 56.7,
+      "std_time": 11.828317332109876,
+      "median_time": 54.0,
+      "q1_time": 54.0,
+      "q3_time": 54.0,
+      "min_time": 54.0,
+      "max_time": 108.0,
+      "mean_cycles": 1.05,
+      "std_cycles": 0.2190429135575904,
+      "cycle_counts": {
+        "1": 95,
+        "2": 5
+      }
+    },
+    {
+      "num_nodes": 8,
+      "total_links": 28,
+      "per_rate": 0.05,
+      "epochs": 100,
+      "cycle_time": 72.0,
+      "mean_time": 78.48,
+      "std_time": 20.708891371055618,
+      "median_time": 72.0,
+      "q1_time": 72.0,
+      "q3_time": 72.0,
+      "min_time": 72.0,
+      "max_time": 144.0,
+      "mean_cycles": 1.09,
+      "std_cycles": 0.28762349126466136,
+      "cycle_counts": {
+        "1": 91,
+        "2": 9
+      }
+    },
+    {
+      "num_nodes": 10,
+      "total_links": 45,
+      "per_rate": 0.05,
+      "epochs": 100,
+      "cycle_time": 90.0,
+      "mean_time": 101.7,
+      "std_time": 30.4197902090668,
+      "median_time": 90.0,
+      "q1_time": 90.0,
+      "q3_time": 90.0,
+      "min_time": 90.0,
+      "max_time": 180.0,
+      "mean_cycles": 1.13,
+      "std_cycles": 0.3379976689896311,
+      "cycle_counts": {
+        "1": 87,
+        "2": 13
+      }
+    },
+    {
+      "num_nodes": 12,
+      "total_links": 66,
+      "per_rate": 0.05,
+      "epochs": 100,
+      "cycle_time": 108.0,
+      "mean_time": 125.28,
+      "std_time": 39.79291851116682,
+      "median_time": 108.0,
+      "q1_time": 108.0,
+      "q3_time": 108.0,
+      "min_time": 108.0,
+      "max_time": 216.0,
+      "mean_cycles": 1.16,
+      "std_cycles": 0.3684529491774707,
+      "cycle_counts": {
+        "1": 84,
+        "2": 16
+      }
+    },
+    {
+      "num_nodes": 16,
+      "total_links": 120,
+      "per_rate": 0.05,
+      "epochs": 100,
+      "cycle_time": 144.0,
+      "mean_time": 185.76,
+      "std_time": 65.67091510637789,
+      "median_time": 144.0,
+      "q1_time": 144.0,
+      "q3_time": 288.0,
+      "min_time": 144.0,
+      "max_time": 288.0,
+      "mean_cycles": 1.29,
+      "std_cycles": 0.4560480215720687,
+      "cycle_counts": {
+        "1": 71,
+        "2": 29
+      }
+    },
+    {
+      "num_nodes": 20,
+      "total_links": 190,
+      "per_rate": 0.05,
+      "epochs": 100,
+      "cycle_time": 180.0,
+      "mean_time": 248.4,
+      "std_time": 87.80971161862142,
+      "median_time": 180.0,
+      "q1_time": 180.0,
+      "q3_time": 360.0,
+      "min_time": 180.0,
+      "max_time": 360.0,
+      "mean_cycles": 1.38,
+      "std_cycles": 0.4878317312145634,
+      "cycle_counts": {
+        "1": 62,
+        "2": 38
+      }
+    }
+  ]
+}
